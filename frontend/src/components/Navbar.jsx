@@ -1,13 +1,13 @@
+import logo from "../assets/logo.png";
+
 function Navbar() {
   return (
-    <nav className="flex items-center justify-between px-8 py-5 border-b border-gray-200 bg-white">
-      <h1 className="text-2xl font-bold text-blue-600">
+    <nav className="flex items-center justify-between gap-2 px-3 sm:px-8 py-1 border-b border-gray-200 bg-white">
+      <img src={logo} alt="Logo" className="h-20 w-auto" />
+
+      <h1 className="text-lg sm:text-2xl font-bold text-blue-600">
         ResumeCraft AI
       </h1>
-
-      <button className="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition">
-        Analyze Resume
-      </button>
     </nav>
   );
 }

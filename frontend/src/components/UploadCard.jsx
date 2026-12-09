@@ -10,10 +10,13 @@ function UploadCard({ setAnalysis }) {
   const [loading, setLoading] = useState(false);
   const [dragActive, setDragActive] = useState(false);
 
+  const [error, setError] = useState({});
+
   const fileInputRef = useRef(null);
 
   function handleFileChange(event) {
     setFile(event.target.files[0]);
+    setError((prev) => ({ ...prev, file: "" }));
   }
 
   function handleBrowseClick() {
@@ -37,29 +40,30 @@ function UploadCard({ setAnalysis }) {
     const droppedFile = event.dataTransfer.files[0];
 
     if (
-      droppedFile &&
-      droppedFile.type === "application/pdf"
+      droppedFile && droppedFile.type === "application/pdf"
     ) {
       setFile(droppedFile);
+      setError((prev) => ({ ...prev, file: "" }));
+    }else {
+      setError((prev) => ({
+        ...prev,
+        file: "Please upload a valid PDF file."
+      }));
     }
+  }
+
+  function validate() {
+    const newErrors = {};
+    if (!file) newErrors.file = "Please upload Resume PDF file.";
+    if (!jobDescription.trim()) newErrors.jobDescription = "Please enter the Job Description.";
+    if (!role.trim()) newErrors.role = "Please enter the Role.";
+    setError(newErrors);
+    return Object.keys(newErrors).length === 0;
   }
 
   async function handleUpload() {
 
-    if (!file) {
-      alert("Please select a PDF.");
-      return;
-    }
-
-    if (!jobDescription.trim()) {
-      alert("Please enter the Job Description.");
-      return;
-    }
-
-    if (!role.trim()) {
-      alert("Please enter the Role.");
-      return;
-    }
+    if (!validate()) return;
 
     try {
 
@@ -82,7 +86,7 @@ function UploadCard({ setAnalysis }) {
 
       console.log(error);
 
-      alert("Analysis Failed");
+      setError({submit: "An error occurred while analyzing the resume. Please try again."});
 
     } finally {
 
@@ -104,6 +108,8 @@ function UploadCard({ setAnalysis }) {
 
         ${dragActive
             ? "border-blue-500 bg-blue-50"
+            :error.file
+              ? "border-red-500 bg-red-50"
             : "border-gray-300"
           }`}
       >
@@ -150,7 +156,8 @@ function UploadCard({ setAnalysis }) {
           </div>
 
         )}
-
+        {error.file && (<p className="mt-2 text-red-600 font-medium">{error.file}
+        </p>)}
       </div>
 
       {/* Job Description */}
@@ -164,13 +171,23 @@ function UploadCard({ setAnalysis }) {
         <textarea
           rows="8"
           value={jobDescription}
-          onChange={(e) => setJobDescription(e.target.value)}
+          onChange={(e) => {setJobDescription(e.target.value);
+            setError((prev) => ({ ...prev, jobDescription: "" }))}
+          }
           placeholder="Paste the Job Description here..."
-          className="w-full border rounded-lg p-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className={`w-full border rounded-lg p-4 focus:outline-none focus:ring-2
+            ${error.jobDescription
+              ? "border-red-500 focus:ring-red-500"  
+              : "focus:ring-blue-500"
+            }`}
         />
 
       </div>
-
+            {error.jobDescription && (
+        <p className="mt-2 text-red-600 font-medium">
+          {error.jobDescription}
+        </p>
+      )}
       {/* Role */}
 
       <div className="mt-6">
@@ -182,11 +199,20 @@ function UploadCard({ setAnalysis }) {
         <input
           type="text"
           value={role}
-          onChange={(e) => setRole(e.target.value)}
+          onChange={(e) => {setRole(e.target.value);
+            setError((prev) => ({ ...prev, role: "" }))}}
           placeholder="Example: MERN Stack Developer"
-          className="w-full border rounded-lg p-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
+           className={`w-full border rounded-lg p-4 focus:outline-none focus:ring-2
+            ${error.role
+              ? "border-red-500 focus:ring-red-500"   
+              : "focus:ring-blue-500"
+            }`}
         />
-
+      {error.role && (
+        <p className="mt-2 text-red-600 font-medium">
+          {error.role}
+        </p>
+      )}
       </div>
 
       <button
@@ -195,14 +221,13 @@ function UploadCard({ setAnalysis }) {
         className="mt-8 w-full bg-green-600 text-white py-4 rounded-lg text-lg font-semibold hover:bg-green-700 transition"
       >
 
-        {
-          loading
-            ? "Analyzing Resume..."
-            : "Analyze Resume"
-        }
+        {loading ? "Analyzing Resume..." : "Analyze Resume"}
 
       </button>
-
+      {error.submit && (
+        <p className="mt-4 text-red-600 font-medium text-center">
+          {error.submit}
+        </p>)}
     </div>
 
   );

@@ -10,7 +10,7 @@ const analyzeResume = async (resumeText) => {
     const completion = await groq.chat.completions.create({
 
         model:
-        "llama-3.3-70b-versatile",
+        "openai/gpt-oss-120b",
 
         temperature: 0.3,
 
@@ -147,7 +147,7 @@ Rules:
         const completion = await groq.chat.completions.create({
 
             model:
-            "llama-3.3-70b-versatile",
+            "openai/gpt-oss-120b",
 
 
             temperature: 0.3,
