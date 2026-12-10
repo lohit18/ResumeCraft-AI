@@ -30,11 +30,9 @@ const rewriteResume = async (payload) => {
 
             model:
             "openai/gpt-oss-120b",
-
-
             temperature: 0.3,
-
-
+            max_completion_tokens: 8000,
+            reasoning_effort: "low",
             messages: [
 
                 {
@@ -55,14 +53,15 @@ const rewriteResume = async (payload) => {
 
 
 
-        const content =
-        completion
-        .choices[0]
-        .message
-        .content;
+        const content = completion.choices[0].message.content;
 
+        console.log("Finish reason:", completion.choices[0].finish_reason);
+        console.log("Content length:", content ? content.length : 0);
 
-
+        if (!content) {
+            throw new Error("AI returned an empty response");
+        }
+        
         const cleanedContent =
         content
             .replace(/```json/g, "")
