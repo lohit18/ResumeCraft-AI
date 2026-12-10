@@ -9,10 +9,20 @@ const resumeRewriteRoutes = require("./routes/resumeRewriteRoutes");
 const interviewRoutes = require("./routes/interviewRoutes");
 const analyzeResumeRoutes = require("./routes/analyzeResumeRoutes");
 
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://atsresumecraftai.netlify.app",
+];
+
 app.use(
   cors({
-    origin: "http://localhost:5173",
-  })
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }   
+  }})
 );
 
 app.use(express.json());
