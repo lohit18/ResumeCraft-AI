@@ -1,11 +1,27 @@
 import { useRef, useState } from "react";
 import api from "../services/api";
 
+const DEFAULT_JD = `We are looking for a MERN Stack Developer to join our team.
+
+Responsibilities:
+- Build and maintain responsive web applications using React, Node.js, Express and MongoDB
+- Design and develop RESTful APIs
+- Write clean, reusable and well-tested code
+- Collaborate with designers and backend engineers
+
+Requirements:
+- 0-2 years of experience with the MERN stack
+- Strong knowledge of JavaScript (ES6+), React, Node.js, Express and MongoDB
+- Experience with Git, REST APIs and JWT authentication
+- Good problem-solving and communication skills`;
+
+const DEFAULT_ROLE = "MERN Stack Developer";
+
 function UploadCard({ setAnalysis }) {
 
   const [file, setFile] = useState(null);
-  const [jobDescription, setJobDescription] = useState("");
-  const [role, setRole] = useState("");
+  const [jobDescription, setJobDescription] = useState(DEFAULT_JD);
+  const [role, setRole] = useState(DEFAULT_ROLE);
 
   const [loading, setLoading] = useState(false);
   const [dragActive, setDragActive] = useState(false);
